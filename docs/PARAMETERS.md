@@ -27,16 +27,17 @@
 | `drawDistanceCorrection` | b | `yes` | `yes` | A | Показывать введённую поправку дальности числом. |
 | `distanceCorrectionPos` | p2 | `0.12, 0.12` | то же | A | Доли экрана: справа-снизу, вне сетки. |
 | `crosshairDistHorSizeMain` | p2 | `0, 0` | `0.006, 0.004` | A | Длина рисок шкалы дальности (с цифрой / без). В Minimal шкалы нет. |
-| `crosshairDistHorSizeAdditional` | p2 | `0, 0` | `0, 0` | A | Отключены риски на центральной вертикали. |
-| `distancePos` | p2 | — | `0.03, 0.0` | **B** | Смещение автошкалы дальности вправо от центра. См. ниже. |
+| `crosshairDistHorSizeAdditional` | p2 | `0.005, 0.003` | `0.005, 0.003` | B | Стандартные размеры рисок движка. |
+| `drawSightMask` | b | `yes` | `yes` | B | Маска прицела (обязательна для корректной инициализации). |
+| `useSmoothEdge` | b | `yes` | `yes` | B | Сглаживание краев маски. |
+| `applyCorrectionToGun` | b | `yes` | `yes` | B | Ввод поправки на дальность поднимает ствол орудия, а не смещает сетку вниз. |
 
 ## Блоки
 
 | Блок | Содержимое | Ур. | Примечание |
 |---|---|---|---|
-| `matchExpClass` | `exp_tank`, `exp_heavy_tank`, `exp_tank_destroyer`, `exp_SPAA` = `yes` | A | Сетка доступна всей наземной технике. |
-| `crosshair_distances` | Minimal: пустой. Field: `distance:p3 = R, label, 0` для R = 400…2400 через 200, подписи `10` (1000 м) и `20` (2000 м) | A | Пустой блок = нет шкалы (стоковые `challenger2`, `leclerc_v1`). В Field здесь **только дальности**: положение рисок игра считает по баллистике выбранного снаряда. |
-| `crosshair_hor_ranges` | пустой | A | Встроенная горизонтальная шкала не нужна, рисуем свою. |
+| `crosshair_distances` | пустой `{}` в обоих прицелах | A | Пустой блок отключает стандартную шкалу движка (как в `Rastmust` и стоковых современных прицелах). Баллистика в Field задается собственными пипсами и стадиаметрической шкалой. |
+| `crosshair_hor_ranges` | пустой | A | Встроенная горизонтальная шкала не нужна, рисуем свою через `drawLines`. |
 | `drawLines/line` | `line:p4`, `move:b = no`, `thousandth:b = yes` | A | |
 | `drawTexts/text` | `text:t`, `align:i = 0`, `pos:p2`, `move:b = no`, `thousandth:b = yes`, `size:r = 0.7`, `highlight:b = yes` | A | |
 | `drawCircles/circle` | `segment:p2 = 0, 360`, `pos:p2`, `diameter:r`, `size:r`, `move:b = no`, `thousandth:b = yes` | A | Центральная точка = круг с `diameter 0.15` и толщиной `2.5` (стоковые `leclerc_v1_range`: `0.15/2.0`, `harpy`: `0.1/1.5`). |

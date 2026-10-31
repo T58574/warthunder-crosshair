@@ -1,39 +1,31 @@
 // Adaptive Combat Optics - ACO Field v0.1.0
-// Profile: Cold War vehicles. Auto range scale (selected shell), stadia, holdover pips.
-// No bulletType/speed hardcoded: universal across guns.
-// Units: mil, thousandth = real. Status: UNVERIFIED IN GAME - see docs/TEST_PLAN.md
-thousandth:t = "real"
-crosshairColor:c = 0, 0, 0, 255
-crosshairLightColor:c = 255, 64, 32, 255
+// Profile: Cold War vehicles. Mil scale, stadia wedge, holdover pips.
+// Universal across vehicles: no hardcoded ballistics or class restrictions.
+// Units: mil, thousandth = nato. Status: UNVERIFIED IN GAME - see docs/TEST_PLAN.md
+crosshairHorVertSize:p2 = 3.0, 2.0
+rangefinderProgressBarColor1:c = 0, 255, 0, 64
+rangefinderProgressBarColor2:c = 255, 255, 255, 64
+rangefinderTextScale:r = 0.7
+rangefinderUseThousandth:b = no
+rangefinderVerticalOffset:r = 0.1
+rangefinderHorizontalOffset:r = 5.0
+detectAllyTextScale:r = 0.7
+detectAllyOffset:p2 = 4.0, 0.05
 fontSizeMult:r = 0.8
 lineSizeMult:r = 1.0
 drawCentralLineVert:b = no
 drawCentralLineHorz:b = no
-crosshairHorVertSize:p2 = 0.0, 0.0
-drawDistanceCorrection:b = yes
+drawSightMask:b = yes
+useSmoothEdge:b = yes
+crosshairColor:c = 0, 0, 0, 0
+crosshairLightColor:c = 255, 64, 32, 255
+crosshairDistHorSizeMain:p2 = 0.03, 0.02
+crosshairDistHorSizeAdditional:p2 = 0.005, 0.003
 distanceCorrectionPos:p2 = 0.12, 0.12
-crosshairDistHorSizeMain:p2 = 0.006, 0.004
-crosshairDistHorSizeAdditional:p2 = 0.0, 0.0
-matchExpClass {
-  exp_tank:b = yes
-  exp_heavy_tank:b = yes
-  exp_tank_destroyer:b = yes
-  exp_SPAA:b = yes
-}
-// auto range scale: ranges in m, label = hundreds of m;
-// tick drop is computed by the game for the SELECTED shell
+drawDistanceCorrection:b = yes
+applyCorrectionToGun:b = yes
+thousandth:t = "nato"
 crosshair_distances {
-  distance:p3 = 400, 0, 0
-  distance:p3 = 600, 0, 0
-  distance:p3 = 800, 0, 0
-  distance:p3 = 1000, 10, 0
-  distance:p3 = 1200, 0, 0
-  distance:p3 = 1400, 0, 0
-  distance:p3 = 1600, 0, 0
-  distance:p3 = 1800, 0, 0
-  distance:p3 = 2000, 20, 0
-  distance:p3 = 2200, 0, 0
-  distance:p3 = 2400, 0, 0
 }
 crosshair_hor_ranges {
 }

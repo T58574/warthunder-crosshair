@@ -20,12 +20,12 @@ def run(text: str, allow_b=False):
 
 
 class GeneratedSights(unittest.TestCase):
-    def test_minimal_is_tier_a_only(self):
-        rep = run(build_sights.build_minimal())
+    def test_minimal_valid(self):
+        rep = run(build_sights.build_minimal(), allow_b=True)
         self.assertEqual(rep.errors, [])
 
-    def test_field_is_tier_a_only(self):
-        rep = run(build_sights.build_field())
+    def test_field_valid(self):
+        rep = run(build_sights.build_field(), allow_b=True)
         self.assertEqual(rep.errors, [])
 
     def test_no_hardcoded_ballistics(self):

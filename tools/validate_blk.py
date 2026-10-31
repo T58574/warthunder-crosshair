@@ -39,6 +39,7 @@ ROOT = {
     "applyCorrectionToGun": ("b", "B"), "crosshairNvColor": ("c", "B"),
     "crosshairThermalColor": ("c", "B"), "rangefinderUseThousandth": ("b", "B"),
     "drawSightMask": ("b", "B"), "useSmoothEdge": ("b", "B"),
+    "detectAllyTextScale": ("r", "B"), "detectAllyOffset": ("p2", "B"),
     "textPos": ("p2", "B"), "textAlign": ("i", "B"), "textShift": ("r", "B"),
 }
 BULLET = {

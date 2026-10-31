@@ -19,23 +19,29 @@ STATUS = "UNVERIFIED IN GAME - see docs/TEST_PLAN.md"
 
 
 def header(root: Block) -> None:
-    root.p("thousandth", "t", C.THOUSANDTH)
-    root.p("crosshairColor", "c", C.COLOR_DAY)
-    root.p("crosshairLightColor", "c", C.COLOR_ILLUMINATED)
+    root.p("crosshairHorVertSize", "p2", (3.0, 2.0))
+    root.p("rangefinderProgressBarColor1", "c", C.RANGEFINDER_COLOR1)
+    root.p("rangefinderProgressBarColor2", "c", C.RANGEFINDER_COLOR2)
+    root.p("rangefinderTextScale", "r", C.RANGEFINDER_TEXT_SCALE)
+    root.p("rangefinderUseThousandth", "b", False)
+    root.p("rangefinderVerticalOffset", "r", C.RANGEFINDER_OFFSET[1])
+    root.p("rangefinderHorizontalOffset", "r", C.RANGEFINDER_OFFSET[0])
+    root.p("detectAllyTextScale", "r", 0.7)
+    root.p("detectAllyOffset", "p2", C.DETECT_ALLY_OFFSET)
     root.p("fontSizeMult", "r", C.FONT_SIZE_MULT)
     root.p("lineSizeMult", "r", C.LINE_SIZE_MULT)
     root.p("drawCentralLineVert", "b", False)
     root.p("drawCentralLineHorz", "b", False)
-    # hide the built-in horizontal lead scale: zero tick size + empty block (stock pattern)
-    root.p("crosshairHorVertSize", "p2", (0.0, 0.0))
-    root.p("drawDistanceCorrection", "b", True)
+    root.p("drawSightMask", "b", True)
+    root.p("useSmoothEdge", "b", True)
+    root.p("crosshairColor", "c", C.COLOR_DAY)
+    root.p("crosshairLightColor", "c", C.COLOR_ILLUMINATED)
+    root.p("crosshairDistHorSizeMain", "p2", (0.03, 0.02))
+    root.p("crosshairDistHorSizeAdditional", "p2", (0.005, 0.003))
     root.p("distanceCorrectionPos", "p2", C.DISTANCE_CORRECTION_POS)
-
-
-def match_block(root: Block) -> None:
-    match = root.add(Block("matchExpClass"))
-    for cls in C.MATCH_EXP_CLASSES:
-        match.p(cls, "b", True)
+    root.p("drawDistanceCorrection", "b", True)
+    root.p("applyCorrectionToGun", "b", True)
+    root.p("thousandth", "t", C.THOUSANDTH)
 
 
 def drawing_blocks(root: Block, prof: dict):
@@ -56,16 +62,12 @@ def build_minimal() -> str:
     prof = C.MINIMAL
     root = Block("root")
     header(root)
-    # no ballistic scale: zero tick sizes + empty distances block (stock challenger2/leclerc pattern)
-    root.p("crosshairDistHorSizeMain", "p2", (0.0, 0.0))
-    root.p("crosshairDistHorSizeAdditional", "p2", (0.0, 0.0))
-    match_block(root)
     root.add(Block("crosshair_distances"))
     root.add(Block("crosshair_hor_ranges"))
     drawing_blocks(root, prof)
     return serialize_root([
         f"Adaptive Combat Optics - ACO Minimal v{VERSION}",
-        "Profile: modern vehicles, no permanent ballistic scale.",
+        "Profile: modern vehicles, maximum readability, no clutter.",
         f"Units: mil, thousandth = {C.THOUSANDTH}. Status: {STATUS}",
     ], root)
 
@@ -74,21 +76,13 @@ def build_field() -> str:
     prof = C.FIELD
     root = Block("root")
     header(root)
-    root.p("crosshairDistHorSizeMain", "p2", prof["range_tick_size"])
-    root.p("crosshairDistHorSizeAdditional", "p2", (0.0, 0.0))
-    # distancePos omitted to keep sight 100% Tier A / strictly standard compliant
-    match_block(root)
-    root.comment("auto range scale: ranges in m, label = hundreds of m;")
-    root.comment("tick drop is computed by the game for the SELECTED shell")
-    dist = root.add(Block("crosshair_distances"))
-    for rng in prof["range_ticks_m"]:
-        dist.p("distance", "p3", (rng, prof["range_labels_m"].get(rng, 0), 0))
+    root.add(Block("crosshair_distances"))
     root.add(Block("crosshair_hor_ranges"))
     drawing_blocks(root, prof)
     return serialize_root([
         f"Adaptive Combat Optics - ACO Field v{VERSION}",
-        "Profile: Cold War vehicles. Auto range scale (selected shell), stadia, holdover pips.",
-        "No bulletType/speed hardcoded: universal across guns.",
+        "Profile: Cold War vehicles. Mil scale, stadia wedge, holdover pips.",
+        "Universal across vehicles: no hardcoded ballistics or class restrictions.",
         f"Units: mil, thousandth = {C.THOUSANDTH}. Status: {STATUS}",
     ], root)
 

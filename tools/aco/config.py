@@ -10,15 +10,21 @@ crosshairDistHorSizeMain) are marked SCREEN.
 """
 
 # ---- Global header -------------------------------------------------------
-THOUSANDTH = "real"
-MATCH_EXP_CLASSES = ("exp_tank", "exp_heavy_tank", "exp_tank_destroyer", "exp_SPAA")
+THOUSANDTH = "nato"
 
-COLOR_DAY = (0, 0, 0, 255)            # crosshairColor
-COLOR_ILLUMINATED = (255, 64, 32, 255)  # crosshairLightColor (reticle illumination)
+COLOR_DAY = (0, 0, 0, 0)              # crosshairColor: 0 alpha hides residual engine crosshair
+COLOR_ILLUMINATED = (255, 64, 32, 255)  # crosshairLightColor: amber/red reticle illumination
 
 LINE_SIZE_MULT = 1.0
 FONT_SIZE_MULT = 0.8
 DISTANCE_CORRECTION_POS = (0.12, 0.12)  # SCREEN: + right, + down (wiki)
+
+# ---- Standard Engine Rangefinder & Mask Parameters (Rastmust standard) ---
+RANGEFINDER_COLOR1 = (0, 255, 0, 64)
+RANGEFINDER_COLOR2 = (255, 255, 255, 64)
+RANGEFINDER_TEXT_SCALE = 0.7
+RANGEFINDER_OFFSET = (5.0, 0.1)        # (horiz, vert)
+DETECT_ALLY_OFFSET = (4.0, 0.05)
 
 # ---- Centre --------------------------------------------------------------
 DOT_DIAMETER = 0.15   # mil; stock leclerc_v1_range uses 0.15 with size 2.0
