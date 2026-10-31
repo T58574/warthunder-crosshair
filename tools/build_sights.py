@@ -54,10 +54,10 @@ def drawing_blocks(root: Block, prof: dict):
     lines, texts = Block("drawLines"), Block("drawTexts")
     circles, quads = Block("drawCircles"), Block("drawQuads")
     G.broken_cross(lines)
+    G.vertical_scale(lines, texts, prof["vertical_ticks"], prof["vertical_labels"])
     G.horizontal_scale(lines, texts, prof["scale_labels"])
     G.outer_guides(lines, quads)
     G.centre_dot(circles)
-    G.holdover_pips(circles, texts, prof["pips"], prof["pip_labels"])
     if "stadia_ranges_m" in prof:
         G.stadia_wedge(lines, texts, prof)
     for blk in (lines, texts, circles, quads):

@@ -46,8 +46,22 @@ def broken_cross(lines: Block) -> None:
     lines.comment("broken crosshair, clear zone r = %s mil" % C.ARM_INNER)
     line(lines, -C.ARM_OUTER, 0.0, -C.ARM_INNER, 0.0)
     line(lines, C.ARM_INNER, 0.0, C.ARM_OUTER, 0.0)
-    line(lines, 0.0, C.ARM_INNER, 0.0, C.ARM_OUTER)
     line(lines, 0.0, -C.ARM_TOP_OUTER, 0.0, -C.ARM_INNER)
+
+
+def vertical_scale(lines: Block, texts: Block, ticks: tuple, labels: dict) -> None:
+    if not ticks:
+        line(lines, 0.0, C.ARM_INNER, 0.0, C.ARM_OUTER)
+        return
+    lines.comment("vertical drop scale (mil ticks for snap-shooting / holdovers)")
+    max_y = float(max(ticks))
+    line(lines, 0.0, C.ARM_INNER, 0.0, max_y)
+    for y in ticks:
+        yf = float(y)
+        w = C.DROP_TICK_W_MAJOR if y in (10, 16) else (C.DROP_TICK_W_MED if y in (4, 8) else C.DROP_TICK_W_MINOR)
+        line(lines, -w, yf, w, yf)
+        if y in labels:
+            text(texts, labels[y], w + C.DROP_LABEL_DX, yf, size=C.DROP_TEXT_SIZE)
 
 
 def horizontal_scale(lines: Block, texts: Block, labels) -> None:
@@ -91,6 +105,7 @@ def stadia_wedge(lines: Block, texts: Block, prof: dict) -> None:
     xs = [prof["stadia_x_start"] + i * prof["stadia_x_step"] for i in range(len(ranges))]
     lines.comment("stadia: tick height = %.1f m / range_km (geometry, not ballistics)" % height_m)
     line(lines, min(xs) - 1.0, base_y, max(xs) + 1.0, base_y)
+    text(texts, f"{height_m}m", min(xs) - 2.8, base_y - 0.7, size=0.55)
     for x, rng in zip(xs, ranges):
         line(lines, x, base_y, x, base_y - height_m / (rng / 1000.0))
         text(texts, str(rng // 100), x, base_y + prof["stadia_label_dy"])

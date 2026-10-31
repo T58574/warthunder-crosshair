@@ -19,3 +19,7 @@
   3. Set `crosshairColor:c = 0, 0, 0, 0` to make any default engine crosshair lines 100% transparent.
   4. Keep `crosshair_distances {}` empty when `drawCentralLineVert:b = no`.
 - **Evidence:** In-game test failure on Centauro II (P) where sight was missing from reticle dropdown; verified against Gaijin CDK and WT forum `all_tanks` specification.
+
+- **Cue (Symptom):** Universal reticle feels unintuitive on tanks without laser rangefinders (Tiger II, T-54) when the player shoots by holdover ("навскидку") rather than dialing distance.
+- **Lesson (Takeaway):** Provide a calibrated vertical mil drop ladder (step 2 mil from 2 to 16 mil) with subtle numbers (4, 8, 10, 16) below a clean 2.0-mil center clear radius. This covers 400m–1600m combat ranges for AP/APCBC without cluttering the view for high-velocity modern APFSDS. Move `distanceCorrectionPos` to upper-left periphery `(-0.24, -0.12)` to keep the lower field of view clean.
+- **Evidence:** In-game ballistics testing across Tiger II (KwK 43, 1000 m/s), OF-40 (L7 APDS, 1478 m/s), and Leopard 2 (120mm APFSDS, 1700 m/s).

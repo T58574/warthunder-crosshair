@@ -18,7 +18,7 @@ COLOR_ILLUMINATED = (255, 64, 32, 255)  # crosshairLightColor: amber/red reticle
 
 LINE_SIZE_MULT = 1.0
 FONT_SIZE_MULT = 0.8
-DISTANCE_CORRECTION_POS = (0.12, 0.12)  # SCREEN: + right, + down (wiki)
+DISTANCE_CORRECTION_POS = (-0.24, -0.12)  # SCREEN: upper-left peripheral area, clear of target
 
 # ---- Standard Engine Rangefinder & Mask Parameters (Rastmust standard) ---
 RANGEFINDER_COLOR1 = (0, 255, 0, 64)
@@ -31,8 +31,8 @@ DETECT_ALLY_OFFSET = (4.0, 0.05)
 DOT_DIAMETER = 0.15   # mil; stock leclerc_v1_range uses 0.15 with size 2.0
 DOT_LINE_SIZE = 2.5   # circle stroke; small diameter + stroke renders as a dot
 
-ARM_INNER = 2.5       # clear zone radius around the dot
-ARM_OUTER = 6.5       # left / right / bottom arm end
+ARM_INNER = 2.0       # clear zone radius around the dot
+ARM_OUTER = 6.5       # left / right arm end
 ARM_TOP_OUTER = 5.0   # top arm is shorter to keep the target area clean
 
 # ---- Horizontal scale (ticks point UP so the lower half stays free) ------
@@ -52,37 +52,31 @@ OUTER_END = 160.0     # beyond any tank FOV at max zoom
 CHEVRON_LEN = 2.5
 CHEVRON_HALF_W = 0.7
 
-# ---- Lower holdover pips (angular, not ballistic) -------------------------
-PIP_DIAMETER = 0.6
-PIP_LINE_SIZE = 1.5
-PIP_LABEL_X = 1.8
+# ---- Vertical drop scale (mil ticks for snap-shooting / holdovers) --------
+DROP_TICK_W_MINOR = 0.4   # half-width for minor ticks (total 0.8 mil)
+DROP_TICK_W_MED = 0.8     # half-width for medium ticks (total 1.6 mil)
+DROP_TICK_W_MAJOR = 1.2   # half-width for major landmark ticks (total 2.4 mil)
+DROP_LABEL_DX = 0.8       # label offset to the right of tick end
+DROP_TEXT_SIZE = 0.6
 
 # ---- Profiles --------------------------------------------------------------
 MINIMAL = {
     "name": "ACO_Minimal",
     "scale_labels": (20,),
-    "pips": (10, 20),
-    "pip_labels": (),
+    "vertical_ticks": (2, 4, 6, 8, 10),
+    "vertical_labels": {4: "4", 8: "8"},
 }
 
 FIELD = {
     "name": "ACO_Field",
     "scale_labels": (10, 20, 30),
-    "pips": (10, 15, 20),
-    # no pip labels: "10"/"20" already mean hundreds of metres on stadia/range scale
-    "pip_labels": (),
-    # Stadiametric wedge: tick height = TARGET_HEIGHT_M / range_km (mil "real").
-    # Assumed target height, NOT game data. Verify in test drive (TEST_PLAN T-F4).
+    "vertical_ticks": (2, 4, 6, 8, 10, 12, 14, 16),
+    "vertical_labels": {4: "4", 8: "8", 10: "10", 16: "16"},
+    # Stadiametric wedge: tick height = TARGET_HEIGHT_M / range_km (mil).
     "stadia_target_height_m": 2.5,
     "stadia_ranges_m": (500, 1000, 1500, 2000),
     "stadia_x_start": -33.0,  # x of the 500 m tick
     "stadia_x_step": 5.0,     # towards the centre
     "stadia_base_y": 16.0,
     "stadia_label_dy": 1.8,
-    # Auto range scale drawn by the game from the *selected* shell ballistics.
-    # Ranges only; drop is computed by the game -> no hardcoded ballistics.
-    "range_ticks_m": tuple(range(400, 2401, 200)),
-    "range_labels_m": {1000: 10, 2000: 20},
-    "range_tick_size": (0.006, 0.004),   # SCREEN, crosshairDistHorSizeMain
-    "range_scale_pos": (0.03, 0.0),      # SCREEN, top-level distancePos (tier B)
 }
