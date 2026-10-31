@@ -11,6 +11,7 @@ crosshairDistHorSizeMain) are marked SCREEN.
 
 # ---- Global header -------------------------------------------------------
 THOUSANDTH = "nato"
+MATCH_EXP_CLASSES = ("exp_tank", "exp_heavy_tank", "exp_tank_destroyer", "exp_SPAA", "exp_light_tank")
 
 COLOR_DAY = (0, 0, 0, 0)              # crosshairColor: 0 alpha hides residual engine crosshair
 COLOR_ILLUMINATED = (255, 64, 32, 255)  # crosshairLightColor: amber/red reticle illumination

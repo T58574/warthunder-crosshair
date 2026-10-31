@@ -44,6 +44,12 @@ def header(root: Block) -> None:
     root.p("thousandth", "t", C.THOUSANDTH)
 
 
+def match_block(root: Block) -> None:
+    match = root.add(Block("matchExpClass"))
+    for cls in C.MATCH_EXP_CLASSES:
+        match.p(cls, "b", True)
+
+
 def drawing_blocks(root: Block, prof: dict):
     lines, texts = Block("drawLines"), Block("drawTexts")
     circles, quads = Block("drawCircles"), Block("drawQuads")
@@ -61,6 +67,7 @@ def drawing_blocks(root: Block, prof: dict):
 def build_minimal() -> str:
     prof = C.MINIMAL
     root = Block("root")
+    match_block(root)
     header(root)
     root.add(Block("crosshair_distances"))
     root.add(Block("crosshair_hor_ranges"))
@@ -75,6 +82,7 @@ def build_minimal() -> str:
 def build_field() -> str:
     prof = C.FIELD
     root = Block("root")
+    match_block(root)
     header(root)
     root.add(Block("crosshair_distances"))
     root.add(Block("crosshair_hor_ranges"))

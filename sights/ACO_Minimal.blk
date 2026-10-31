@@ -24,6 +24,13 @@ distanceCorrectionPos:p2 = 0.12, 0.12
 drawDistanceCorrection:b = yes
 applyCorrectionToGun:b = yes
 thousandth:t = "nato"
+matchExpClass {
+  exp_tank:b = yes
+  exp_heavy_tank:b = yes
+  exp_tank_destroyer:b = yes
+  exp_SPAA:b = yes
+  exp_light_tank:b = yes
+}
 crosshair_distances {
 }
 crosshair_hor_ranges {

@@ -65,7 +65,7 @@ ELEMENT = {
              "radialMoveSpeed": ("r", "A"), "moveRadial": ("b", "A"), "thousandth": ("b", "A")},
 }
 CONTAINERS = {"drawLines": "line", "drawTexts": "text", "drawCircles": "circle", "drawQuads": "quad"}
-MATCH_CLASSES = {"exp_tank", "exp_heavy_tank", "exp_tank_destroyer", "exp_SPAA"}
+MATCH_CLASSES = {"exp_tank", "exp_heavy_tank", "exp_tank_destroyer", "exp_SPAA", "exp_light_tank"}
 REQUIRE_EXPLICIT_MOVE = {"line", "text", "circle"}
 THOUSANDTH_VALUES = {"ussr", "nato", "real"}
 

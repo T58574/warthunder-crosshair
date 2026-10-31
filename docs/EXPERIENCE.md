@@ -14,8 +14,8 @@
 
 - **Cue (Symptom):** Custom sight selected in War Thunder in-game settings menu silently falls back to displaying the vanilla default crosshair and 4..60 vertical range ladder.
 - **Lesson (Takeaway):**
-  1. Never include `matchExpClass` in universal sights. Omitting it allows the sight to load on all vehicle classes. If a tank's internal class (e.g. MBT, light tank) does not match `matchExpClass`, the engine silently drops the custom sight and defaults back.
+  1. Universal sights in `UserSights/all_tanks/` REQUIRE `matchExpClass` with all 5 ground vehicle classes (`exp_tank`, `exp_heavy_tank`, `exp_tank_destroyer`, `exp_SPAA`, `exp_light_tank`). Without `matchExpClass`, the game does not index files from `all_tanks/`; omitting `exp_light_tank` excludes wheeled light tanks like Centauro II.
   2. Always provide mandatory Dagor engine headers: `rangefinderProgressBarColor1/2`, `rangefinderTextScale`, `rangefinderUseThousandth`, `rangefinderVertical/HorizontalOffset`, `detectAllyTextScale`, `detectAllyOffset`, `drawSightMask`, `useSmoothEdge`, `applyCorrectionToGun`. Omission causes FCS init failure in vehicles with rangefinders.
   3. Set `crosshairColor:c = 0, 0, 0, 0` to make any default engine crosshair lines 100% transparent.
   4. Keep `crosshair_distances {}` empty when `drawCentralLineVert:b = no`.
-- **Evidence:** In-game test failure where selecting `ACO_Field` displayed the default sight; comparative analysis of 1,506 working sights from Rastmust pack (WT Live 2026).
+- **Evidence:** In-game test failure on Centauro II (P) where sight was missing from reticle dropdown; verified against Gaijin CDK and WT forum `all_tanks` specification.
