@@ -1,0 +1,98 @@
+// Adaptive Combat Optics - ACO Field v0.1.0
+// Profile: Cold War vehicles. Auto range scale (selected shell), stadia, holdover pips.
+// No bulletType/speed hardcoded: universal across guns.
+// Units: mil, thousandth = real. Status: UNVERIFIED IN GAME - see docs/TEST_PLAN.md
+thousandth:t = "real"
+crosshairColor:c = 0, 0, 0, 255
+crosshairLightColor:c = 255, 64, 32, 255
+fontSizeMult:r = 0.8
+lineSizeMult:r = 1.0
+drawCentralLineVert:b = no
+drawCentralLineHorz:b = no
+crosshairHorVertSize:p2 = 0.0, 0.0
+drawDistanceCorrection:b = yes
+distanceCorrectionPos:p2 = 0.12, 0.12
+crosshairDistHorSizeMain:p2 = 0.006, 0.004
+crosshairDistHorSizeAdditional:p2 = 0.0, 0.0
+distancePos:p2 = 0.03, 0.0
+matchExpClass {
+  exp_tank:b = yes
+  exp_heavy_tank:b = yes
+  exp_tank_destroyer:b = yes
+  exp_SPAA:b = yes
+}
+// auto range scale: ranges in m, label = hundreds of m;
+// tick drop is computed by the game for the SELECTED shell
+crosshair_distances {
+  distance:p3 = 400.0, 0.0, 0.0
+  distance:p3 = 600.0, 0.0, 0.0
+  distance:p3 = 800.0, 0.0, 0.0
+  distance:p3 = 1000.0, 10.0, 0.0
+  distance:p3 = 1200.0, 0.0, 0.0
+  distance:p3 = 1400.0, 0.0, 0.0
+  distance:p3 = 1600.0, 0.0, 0.0
+  distance:p3 = 1800.0, 0.0, 0.0
+  distance:p3 = 2000.0, 20.0, 0.0
+  distance:p3 = 2200.0, 0.0, 0.0
+  distance:p3 = 2400.0, 0.0, 0.0
+}
+crosshair_hor_ranges {
+}
+drawLines {
+  // broken crosshair, clear zone r = 2.5 mil
+  line { line:p4 = -6.5, 0.0, -2.5, 0.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 2.5, 0.0, 6.5, 0.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 0.0, 2.5, 0.0, 6.5; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 0.0, -5.0, 0.0, -2.5; move:b = no; thousandth:b = yes; }
+  // horizontal mil scale, ticks up, 10..40 step 5
+  line { line:p4 = -10.0, 0.0, -10.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 10.0, 0.0, 10.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -15.0, 0.0, -15.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 15.0, 0.0, 15.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -20.0, 0.0, -20.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 20.0, 0.0, 20.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -25.0, 0.0, -25.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 25.0, 0.0, 25.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -30.0, 0.0, -30.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 30.0, 0.0, 30.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -35.0, 0.0, -35.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 35.0, 0.0, 35.0, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -40.0, 0.0, -40.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 40.0, 0.0, 40.0, -1.6; move:b = no; thousandth:b = yes; }
+  // outer guide lines
+  line { line:p4 = -160.0, 0.0, -46.0, 0.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 46.0, 0.0, 160.0, 0.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 0.0, 27.0, 0.0, 160.0; move:b = no; thousandth:b = yes; }
+  // stadia: tick height = 2.5 m / range_km (geometry, not ballistics)
+  line { line:p4 = -34.0, 16.0, -17.0, 16.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -33.0, 16.0, -33.0, 11.0; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -28.0, 16.0, -28.0, 13.5; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -23.0, 16.0, -23.0, 14.3333; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -18.0, 16.0, -18.0, 14.75; move:b = no; thousandth:b = yes; }
+}
+drawTexts {
+  text { text:t = "10"; align:i = 0; pos:p2 = -10.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "10"; align:i = 0; pos:p2 = 10.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "20"; align:i = 0; pos:p2 = -20.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "20"; align:i = 0; pos:p2 = 20.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "30"; align:i = 0; pos:p2 = -30.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "30"; align:i = 0; pos:p2 = 30.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "5"; align:i = 0; pos:p2 = -33.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "10"; align:i = 0; pos:p2 = -28.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "15"; align:i = 0; pos:p2 = -23.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "20"; align:i = 0; pos:p2 = -18.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+}
+drawCircles {
+  // centre dot (small diameter + stroke, stock leclerc/harpy pattern)
+  circle { segment:p2 = 0.0, 360.0; pos:p2 = 0.0, 0.0; diameter:r = 0.15; size:r = 2.5; move:b = no; thousandth:b = yes; }
+  // lower holdover pips (angular references, mil)
+  circle { segment:p2 = 0.0, 360.0; pos:p2 = 0.0, 10.0; diameter:r = 0.6; size:r = 1.5; move:b = no; thousandth:b = yes; }
+  circle { segment:p2 = 0.0, 360.0; pos:p2 = 0.0, 15.0; diameter:r = 0.6; size:r = 1.5; move:b = no; thousandth:b = yes; }
+  circle { segment:p2 = 0.0, 360.0; pos:p2 = 0.0, 20.0; diameter:r = 0.6; size:r = 1.5; move:b = no; thousandth:b = yes; }
+}
+drawQuads {
+  // chevrons pointing to the centre
+  quad { tl:p2 = -43.5, 0.0; tr:p2 = -46.0, -0.7; br:p2 = -46.0, 0.7; bl:p2 = -46.0, 0.7; thousandth:b = yes; }
+  quad { tl:p2 = 43.5, 0.0; tr:p2 = 46.0, -0.7; br:p2 = 46.0, 0.7; bl:p2 = 46.0, 0.7; thousandth:b = yes; }
+  quad { tl:p2 = 0.0, 24.5; tr:p2 = 0.7, 27.0; br:p2 = -0.7, 27.0; bl:p2 = -0.7, 27.0; thousandth:b = yes; }
+}
