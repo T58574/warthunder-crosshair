@@ -14,7 +14,6 @@ drawDistanceCorrection:b = yes
 distanceCorrectionPos:p2 = 0.12, 0.12
 crosshairDistHorSizeMain:p2 = 0.006, 0.004
 crosshairDistHorSizeAdditional:p2 = 0.0, 0.0
-distancePos:p2 = 0.03, 0.0
 matchExpClass {
   exp_tank:b = yes
   exp_heavy_tank:b = yes
@@ -24,17 +23,17 @@ matchExpClass {
 // auto range scale: ranges in m, label = hundreds of m;
 // tick drop is computed by the game for the SELECTED shell
 crosshair_distances {
-  distance:p3 = 400.0, 0.0, 0.0
-  distance:p3 = 600.0, 0.0, 0.0
-  distance:p3 = 800.0, 0.0, 0.0
-  distance:p3 = 1000.0, 10.0, 0.0
-  distance:p3 = 1200.0, 0.0, 0.0
-  distance:p3 = 1400.0, 0.0, 0.0
-  distance:p3 = 1600.0, 0.0, 0.0
-  distance:p3 = 1800.0, 0.0, 0.0
-  distance:p3 = 2000.0, 20.0, 0.0
-  distance:p3 = 2200.0, 0.0, 0.0
-  distance:p3 = 2400.0, 0.0, 0.0
+  distance:p3 = 400, 0, 0
+  distance:p3 = 600, 0, 0
+  distance:p3 = 800, 0, 0
+  distance:p3 = 1000, 10, 0
+  distance:p3 = 1200, 0, 0
+  distance:p3 = 1400, 0, 0
+  distance:p3 = 1600, 0, 0
+  distance:p3 = 1800, 0, 0
+  distance:p3 = 2000, 20, 0
+  distance:p3 = 2200, 0, 0
+  distance:p3 = 2400, 0, 0
 }
 crosshair_hor_ranges {
 }
@@ -45,20 +44,20 @@ drawLines {
   line { line:p4 = 0.0, 2.5, 0.0, 6.5; move:b = no; thousandth:b = yes; }
   line { line:p4 = 0.0, -5.0, 0.0, -2.5; move:b = no; thousandth:b = yes; }
   // horizontal mil scale, ticks up, 10..40 step 5
-  line { line:p4 = -10.0, 0.0, -10.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 10.0, 0.0, 10.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -15.0, 0.0, -15.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 15.0, 0.0, 15.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -20.0, 0.0, -20.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 20.0, 0.0, 20.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -25.0, 0.0, -25.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 25.0, 0.0, 25.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -30.0, 0.0, -30.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 30.0, 0.0, 30.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -35.0, 0.0, -35.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 35.0, 0.0, 35.0, -0.8; move:b = no; thousandth:b = yes; }
-  line { line:p4 = -40.0, 0.0, -40.0, -1.6; move:b = no; thousandth:b = yes; }
-  line { line:p4 = 40.0, 0.0, 40.0, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -10, 0.0, -10, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 10, 0.0, 10, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -15, 0.0, -15, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 15, 0.0, 15, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -20, 0.0, -20, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 20, 0.0, 20, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -25, 0.0, -25, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 25, 0.0, 25, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -30, 0.0, -30, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 30, 0.0, 30, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -35, 0.0, -35, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 35, 0.0, 35, -0.8; move:b = no; thousandth:b = yes; }
+  line { line:p4 = -40, 0.0, -40, -1.6; move:b = no; thousandth:b = yes; }
+  line { line:p4 = 40, 0.0, 40, -1.6; move:b = no; thousandth:b = yes; }
   // outer guide lines
   line { line:p4 = -160.0, 0.0, -46.0, 0.0; move:b = no; thousandth:b = yes; }
   line { line:p4 = 46.0, 0.0, 160.0, 0.0; move:b = no; thousandth:b = yes; }
@@ -71,12 +70,12 @@ drawLines {
   line { line:p4 = -18.0, 16.0, -18.0, 14.75; move:b = no; thousandth:b = yes; }
 }
 drawTexts {
-  text { text:t = "10"; align:i = 0; pos:p2 = -10.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
-  text { text:t = "10"; align:i = 0; pos:p2 = 10.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
-  text { text:t = "20"; align:i = 0; pos:p2 = -20.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
-  text { text:t = "20"; align:i = 0; pos:p2 = 20.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
-  text { text:t = "30"; align:i = 0; pos:p2 = -30.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
-  text { text:t = "30"; align:i = 0; pos:p2 = 30.0, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "10"; align:i = 0; pos:p2 = -10, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "10"; align:i = 0; pos:p2 = 10, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "20"; align:i = 0; pos:p2 = -20, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "20"; align:i = 0; pos:p2 = 20, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "30"; align:i = 0; pos:p2 = -30, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
+  text { text:t = "30"; align:i = 0; pos:p2 = 30, -2.9; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
   text { text:t = "5"; align:i = 0; pos:p2 = -33.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
   text { text:t = "10"; align:i = 0; pos:p2 = -28.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }
   text { text:t = "15"; align:i = 0; pos:p2 = -23.0, 17.8; move:b = no; thousandth:b = yes; size:r = 0.7; highlight:b = yes; }

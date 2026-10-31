@@ -38,7 +38,7 @@ def fmt_value(ptype: str, value) -> str:
         expected = int(ptype[1])
         if len(value) != expected:
             raise ValueError(f"{ptype} needs {expected} values, got {value!r}")
-        return ", ".join(fmt_real(v) for v in value)
+        return ", ".join(str(int(v)) if isinstance(v, int) else fmt_real(v) for v in value)
     raise ValueError(f"unsupported type {ptype}")
 
 

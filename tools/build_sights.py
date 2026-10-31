@@ -76,7 +76,7 @@ def build_field() -> str:
     header(root)
     root.p("crosshairDistHorSizeMain", "p2", prof["range_tick_size"])
     root.p("crosshairDistHorSizeAdditional", "p2", (0.0, 0.0))
-    root.p("distancePos", "p2", prof["range_scale_pos"])
+    # distancePos omitted to keep sight 100% Tier A / strictly standard compliant
     match_block(root)
     root.comment("auto range scale: ranges in m, label = hundreds of m;")
     root.comment("tick drop is computed by the game for the SELECTED shell")

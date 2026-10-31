@@ -24,11 +24,9 @@ class GeneratedSights(unittest.TestCase):
         rep = run(build_sights.build_minimal())
         self.assertEqual(rep.errors, [])
 
-    def test_field_only_tier_b_is_distance_pos(self):
+    def test_field_is_tier_a_only(self):
         rep = run(build_sights.build_field())
-        self.assertEqual(len(rep.errors), 1)
-        self.assertIn("distancePos", rep.errors[0])
-        self.assertEqual(run(build_sights.build_field(), allow_b=True).errors, [])
+        self.assertEqual(rep.errors, [])
 
     def test_no_hardcoded_ballistics(self):
         for text in (build_sights.build_minimal(), build_sights.build_field()):
