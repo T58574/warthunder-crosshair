@@ -14,7 +14,7 @@ from aco import config as C          # noqa: E402
 from aco import geometry as G        # noqa: E402
 from aco.blk import Block, serialize_root  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 STATUS = "VERIFIED IN GAME (Tiger II, Leopard 2A7, Centauro II)"
 
 

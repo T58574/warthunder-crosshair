@@ -61,7 +61,7 @@ def central_ladder(lines: Block, texts: Block, prof: dict) -> None:
         yf = float(y)
         wf = float(w)
         line(lines, -wf, yf, wf, yf)
-        text(texts, str(lbl), wf + 0.8, yf, size=0.55)
+        text(texts, str(lbl), C.DROP_LABEL_X, yf, size=C.DROP_TEXT_SIZE)
 
 
 def horizontal_scale(lines: Block, texts: Block, labels) -> None:
@@ -106,6 +106,7 @@ def stadiametric_funnel(lines: Block, texts: Block, prof: dict) -> None:
     ranges = prof["stadia_ranges_m"]
     tick_len = prof.get("stadia_tick_len", 0.5)
     label_dy = prof.get("stadia_label_dy", 1.5)
+    font_size = prof.get("stadia_font_size", 0.48)
 
     n = len(ranges)
     dx = (x_end - x_start) / (n - 1)
@@ -126,7 +127,7 @@ def stadiametric_funnel(lines: Block, texts: Block, prof: dict) -> None:
     # vertical station ticks and labels
     for x, _, rng in stations:
         line(lines, x, base_y, x, base_y + tick_len)
-        text(texts, str(rng // 100), x, base_y + label_dy, size=0.55)
+        text(texts, str(rng // 100), x, base_y + label_dy, size=font_size)
 
     # header label above the funnel
-    text(texts, f"{height_m}m", x_start, stations[0][1] - 0.7, size=0.55)
+    text(texts, f"{height_m}m", x_start, stations[0][1] - 0.7, size=font_size)

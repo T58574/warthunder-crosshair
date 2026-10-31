@@ -79,36 +79,37 @@ CHEVRON_LEN = 2.5
 CHEVRON_HALF_W = 0.7
 
 # ---- Vertical drop scale (mil ticks for snap-shooting / holdovers) --------
-DROP_TICK_W_MINOR = 0.4   # half-width for minor ticks (total 0.8 mil)
-DROP_TICK_W_MED = 0.8     # half-width for medium ticks (total 1.6 mil)
-DROP_TICK_W_MAJOR = 1.2   # half-width for major landmark ticks (total 2.4 mil)
-DROP_LABEL_DX = 0.8       # label offset to the right of tick end
-DROP_TEXT_SIZE = 0.6
+DROP_TICK_W_MINOR = 0.8   # half-width for minor ticks (total 1.6 mil)
+DROP_TICK_W_MAJOR = 1.3   # half-width for major landmark ticks (total 2.6 mil)
+DROP_LABEL_X = 2.1        # unified vertical column for ladder numbers
+DROP_TEXT_SIZE = 0.48
 
 # ---- Profile: ACO Field (Universal) ---------------------------------------
 FIELD = {
     "name": "ACO_Field",
     "scale_labels": (10, 20, 30),
     # Central ballistic drop ladder (calibrated in hundreds of meters for tank combat):
-    # drop_mil values are true projectile drop angles for KwK 43 / standard 900-1000m/s tank guns.
+    # drop_mil values are true aerodynamic projectile drop angles for KwK 43 / standard 900-1000m/s tank guns.
     # Label number directly matches the stadiametric rangefinder:
-    # 6 = 600m, 8 = 800m, 10 = 1000m, 12 = 1200m, 14 = 1400m, 16 = 1600m, 20 = 2000m.
+    # 4 = 400m, 6 = 600m, 8 = 800m, 10 = 1000m, 12 = 1200m, 14 = 1400m, 16 = 1600m, 20 = 2000m.
     "ladder": (
-        (6, 2.0, 0.6),    # (label_num, y_mil, half_width_mil)
-        (8, 2.8, 0.8),
-        (10, 3.6, 1.2),   # major landmark (1000m)
-        (12, 4.4, 0.8),
-        (14, 5.3, 0.6),
-        (16, 6.2, 1.2),   # major landmark (1600m)
-        (20, 8.2, 1.2),   # major landmark (2000m)
+        (4, 2.05, DROP_TICK_W_MINOR),   # 400m
+        (6, 3.12, DROP_TICK_W_MINOR),   # 600m (fixes NLD undershoot: drop is 3.12 mil, not 2.0)
+        (8, 4.21, DROP_TICK_W_MINOR),   # 800m
+        (10, 5.33, DROP_TICK_W_MAJOR),  # 1000m (major landmark)
+        (12, 6.49, DROP_TICK_W_MINOR),  # 1200m
+        (14, 7.67, DROP_TICK_W_MINOR),  # 1400m
+        (16, 8.88, DROP_TICK_W_MAJOR),  # 1600m (major landmark)
+        (20, 11.41, DROP_TICK_W_MAJOR), # 2000m (major landmark)
     ),
     # Stadiametric rangefinder curve (PSO-1 / tank optical rangefinder funnel):
     # Base height = 2.7m (average tank silhouette height from tracks to turret roof)
     "stadia_target_height_m": 2.7,
     "stadia_base_y": 12.0,
-    "stadia_x_start": -32.0,
-    "stadia_x_end": -14.0,
-    "stadia_ranges_m": (400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000),
+    "stadia_x_start": -34.0,
+    "stadia_x_end": -13.0,
+    "stadia_ranges_m": (400, 600, 800, 1000, 1200, 1400, 1600, 2000),
     "stadia_label_dy": 1.5,
     "stadia_tick_len": 0.5,
+    "stadia_font_size": 0.48,
 }
