@@ -14,8 +14,8 @@ from aco import config as C          # noqa: E402
 from aco import geometry as G        # noqa: E402
 from aco.blk import Block, serialize_root  # noqa: E402
 
-VERSION = "0.1.0"
-STATUS = "UNVERIFIED IN GAME - see docs/TEST_PLAN.md"
+VERSION = "1.0.0"
+STATUS = "VERIFIED IN GAME (Tiger II, Leopard 2A7, Centauro II)"
 
 
 def header(root: Block) -> None:

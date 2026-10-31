@@ -1,7 +1,7 @@
-// Adaptive Combat Optics - ACO Field v0.1.0
+// Adaptive Combat Optics - ACO Field v1.0.0
 // Profile: Universal tank combat optics (WWII to modern MBTs).
 // Clean central drop ladder (meters), PSO stadiametric funnel, mil lead marks.
-// Units: mil, thousandth = nato. Status: UNVERIFIED IN GAME - see docs/TEST_PLAN.md
+// Units: mil, thousandth = nato. Status: VERIFIED IN GAME (Tiger II, Leopard 2A7, Centauro II)
 crosshairHorVertSize:p2 = 3.0, 2.0
 rangefinderProgressBarColor1:c = 0, 255, 0, 64
 rangefinderProgressBarColor2:c = 255, 255, 255, 64
