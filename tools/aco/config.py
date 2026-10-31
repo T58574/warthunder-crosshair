@@ -89,11 +89,26 @@ DROP_TEXT_SIZE = 0.6
 FIELD = {
     "name": "ACO_Field",
     "scale_labels": (10, 20, 30),
-    # Stadiametric wedge: tick height = TARGET_HEIGHT_M / range_km (mil).
-    "stadia_target_height_m": 2.5,
-    "stadia_ranges_m": (500, 1000, 1500, 2000),
-    "stadia_x_start": -33.0,  # x of the 500 m tick
-    "stadia_x_step": 5.0,     # towards the centre
-    "stadia_base_y": 16.0,
-    "stadia_label_dy": 1.8,
+    # Central ballistic drop ladder (calibrated in hundreds of meters for tank combat):
+    # drop_mil values are true projectile drop angles for KwK 43 / standard 900-1000m/s tank guns.
+    # Label number directly matches the stadiametric rangefinder:
+    # 6 = 600m, 8 = 800m, 10 = 1000m, 12 = 1200m, 14 = 1400m, 16 = 1600m, 20 = 2000m.
+    "ladder": (
+        (6, 2.0, 0.6),    # (label_num, y_mil, half_width_mil)
+        (8, 2.8, 0.8),
+        (10, 3.6, 1.2),   # major landmark (1000m)
+        (12, 4.4, 0.8),
+        (14, 5.3, 0.6),
+        (16, 6.2, 1.2),   # major landmark (1600m)
+        (20, 8.2, 1.2),   # major landmark (2000m)
+    ),
+    # Stadiametric rangefinder curve (PSO-1 / tank optical rangefinder funnel):
+    # Base height = 2.7m (average tank silhouette height from tracks to turret roof)
+    "stadia_target_height_m": 2.7,
+    "stadia_base_y": 12.0,
+    "stadia_x_start": -32.0,
+    "stadia_x_end": -14.0,
+    "stadia_ranges_m": (400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000),
+    "stadia_label_dy": 1.5,
+    "stadia_tick_len": 0.5,
 }

@@ -49,19 +49,19 @@ def broken_cross(lines: Block) -> None:
     line(lines, 0.0, -C.ARM_TOP_OUTER, 0.0, -C.ARM_INNER)
 
 
-def vertical_scale(lines: Block, texts: Block, ticks: tuple, labels: dict) -> None:
-    if not ticks:
+def central_ladder(lines: Block, texts: Block, prof: dict) -> None:
+    ladder = prof.get("ladder", ())
+    if not ladder:
         line(lines, 0.0, C.ARM_INNER, 0.0, C.ARM_OUTER)
         return
-    lines.comment("vertical drop scale (mil ticks for snap-shooting / holdovers)")
-    max_y = float(max(ticks))
+    lines.comment("central ballistic drop ladder (calibrated in hundreds of meters for tank combat)")
+    max_y = max(y for _, y, _ in ladder)
     line(lines, 0.0, C.ARM_INNER, 0.0, max_y)
-    for y in ticks:
+    for lbl, y, w in ladder:
         yf = float(y)
-        w = C.DROP_TICK_W_MAJOR if y in (10, 16) else (C.DROP_TICK_W_MED if y in (4, 8) else C.DROP_TICK_W_MINOR)
-        line(lines, -w, yf, w, yf)
-        if y in labels:
-            text(texts, labels[y], w + C.DROP_LABEL_DX, yf, size=C.DROP_TEXT_SIZE)
+        wf = float(w)
+        line(lines, -wf, yf, wf, yf)
+        text(texts, str(lbl), wf + 0.8, yf, size=0.55)
 
 
 def horizontal_scale(lines: Block, texts: Block, labels) -> None:
@@ -98,14 +98,35 @@ def holdover_pips(circles: Block, texts: Block, pips, labels) -> None:
 
 # ---- Field-only elements --------------------------------------------------
 
-def stadia_wedge(lines: Block, texts: Block, prof: dict) -> None:
+def stadiametric_funnel(lines: Block, texts: Block, prof: dict) -> None:
     height_m = prof["stadia_target_height_m"]
     base_y = prof["stadia_base_y"]
+    x_start = prof["stadia_x_start"]
+    x_end = prof["stadia_x_end"]
     ranges = prof["stadia_ranges_m"]
-    xs = [prof["stadia_x_start"] + i * prof["stadia_x_step"] for i in range(len(ranges))]
-    lines.comment("stadia: tick height = %.1f m / range_km (geometry, not ballistics)" % height_m)
-    line(lines, min(xs) - 1.0, base_y, max(xs) + 1.0, base_y)
-    text(texts, f"{height_m}m", min(xs) - 2.8, base_y - 0.7, size=0.55)
-    for x, rng in zip(xs, ranges):
-        line(lines, x, base_y, x, base_y - height_m / (rng / 1000.0))
-        text(texts, str(rng // 100), x, base_y + prof["stadia_label_dy"])
+    tick_len = prof.get("stadia_tick_len", 0.5)
+    label_dy = prof.get("stadia_label_dy", 1.5)
+
+    n = len(ranges)
+    dx = (x_end - x_start) / (n - 1)
+    stations = []
+    for i, rng in enumerate(ranges):
+        x = x_start + i * dx
+        h = height_m / (rng / 1000.0)
+        y = base_y - h
+        stations.append((x, y, rng))
+
+    lines.comment("stadiametric rangefinder funnel: target silhouette = %.1fm" % height_m)
+    # base line
+    line(lines, x_start - 1.0, base_y, x_end + 1.0, base_y)
+    # upper continuous curve
+    for (x1, y1, _), (x2, y2, _) in zip(stations[:-1], stations[1:]):
+        line(lines, x1, y1, x2, y2)
+
+    # vertical station ticks and labels
+    for x, _, rng in stations:
+        line(lines, x, base_y, x, base_y + tick_len)
+        text(texts, str(rng // 100), x, base_y + label_dy, size=0.55)
+
+    # header label above the funnel
+    text(texts, f"{height_m}m", x_start, stations[0][1] - 0.7, size=0.55)

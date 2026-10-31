@@ -35,11 +35,11 @@ class GeneratedSights(unittest.TestCase):
         for blk in ("drawLines {", "drawTexts {", "drawCircles {", "drawQuads {"):
             self.assertIn(blk, text)
 
-    def test_crosshair_distances_present(self):
+    def test_ladder_present(self):
         text = build_sights.build_field()
-        self.assertIn("crosshair_distances {", text)
-        self.assertIn("distance:p3 = 400, 4, 0", text)
-        self.assertIn("distance:p3 = 1200, 12, 0", text)
+        self.assertIn("central ballistic drop ladder", text)
+        self.assertIn("stadiametric rangefinder funnel", text)
+        self.assertIn('text:t = "10"', text)
 
 
 class ValidatorCatches(unittest.TestCase):

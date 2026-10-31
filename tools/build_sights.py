@@ -37,8 +37,8 @@ def header(root: Block) -> None:
     if C.COLOR_DAY is not None:
         root.p("crosshairColor", "c", C.COLOR_DAY)
     root.p("crosshairLightColor", "c", C.COLOR_ILLUMINATED)
-    root.p("crosshairDistHorSizeMain", "p2", C.CROSSHAIR_DIST_HOR_SIZE_MAIN)
-    root.p("crosshairDistHorSizeAdditional", "p2", C.CROSSHAIR_DIST_HOR_SIZE_ADDITIONAL)
+    root.p("crosshairDistHorSizeMain", "p2", (0.0, 0.0))
+    root.p("crosshairDistHorSizeAdditional", "p2", (0.0, 0.0))
     root.p("distanceCorrectionPos", "p2", C.DISTANCE_CORRECTION_POS)
     root.p("drawDistanceCorrection", "b", True)
     root.p("applyCorrectionToGun", "b", True)
@@ -55,11 +55,12 @@ def drawing_blocks(root: Block, prof: dict):
     lines, texts = Block("drawLines"), Block("drawTexts")
     circles, quads = Block("drawCircles"), Block("drawQuads")
     G.broken_cross(lines)
+    G.central_ladder(lines, texts, prof)
     G.horizontal_scale(lines, texts, prof["scale_labels"])
     G.outer_guides(lines, quads)
     G.centre_dot(circles)
     if "stadia_ranges_m" in prof:
-        G.stadia_wedge(lines, texts, prof)
+        G.stadiametric_funnel(lines, texts, prof)
     for blk in (lines, texts, circles, quads):
         root.add(blk)
 
@@ -69,16 +70,13 @@ def build_field() -> str:
     root = Block("root")
     match_block(root)
     header(root)
-    root.comment("Real ballistic range scale: drop computed dynamically by Dagor engine for loaded shell")
-    dist = root.add(Block("crosshair_distances"))
-    for rng, lbl, z in C.RANGE_DISTANCES:
-        dist.p("distance", "p3", (rng, lbl, z))
+    root.add(Block("crosshair_distances"))
     root.add(Block("crosshair_hor_ranges"))
     drawing_blocks(root, prof)
     return serialize_root([
         f"Adaptive Combat Optics - ACO Field v{VERSION}",
-        "Profile: Universal for all tanks (WWII to modern MBTs).",
-        "Dynamic ballistic range scale (selected shell), stadia wedge, mil lead marks.",
+        "Profile: Universal tank combat optics (WWII to modern MBTs).",
+        "Clean central drop ladder (meters), PSO stadiametric funnel, mil lead marks.",
         f"Units: mil, thousandth = {C.THOUSANDTH}. Status: {STATUS}",
     ], root)
 
