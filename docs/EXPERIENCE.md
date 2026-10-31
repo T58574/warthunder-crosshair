@@ -20,6 +20,9 @@
   4. Keep `crosshair_distances {}` empty when `drawCentralLineVert:b = no`.
 - **Evidence:** In-game test failure on Centauro II (P) where sight was missing from reticle dropdown; verified against Gaijin CDK and WT forum `all_tanks` specification.
 
-- **Cue (Symptom):** Universal reticle feels unintuitive on tanks without laser rangefinders (Tiger II, T-54) when the player shoots by holdover ("навскидку") rather than dialing distance.
-- **Lesson (Takeaway):** Provide a calibrated vertical mil drop ladder (step 2 mil from 2 to 16 mil) with subtle numbers (4, 8, 10, 16) below a clean 2.0-mil center clear radius. This covers 400m–1600m combat ranges for AP/APCBC without cluttering the view for high-velocity modern APFSDS. Move `distanceCorrectionPos` to upper-left periphery `(-0.24, -0.12)` to keep the lower field of view clean.
-- **Evidence:** In-game ballistics testing across Tiger II (KwK 43, 1000 m/s), OF-40 (L7 APDS, 1478 m/s), and Leopard 2 (120mm APFSDS, 1700 m/s).
+- **Cue (Symptom):** Vertical holdover scale causes overshoots/undershoots across different vehicles when shooting by holdover ("навскидку"), e.g., shooting at 1100m using a 4.0-mil mark overshoots by 100m on Tiger II.
+- **Lesson (Takeaway):**
+  1. Static mil lines in `drawLines` are angular measurements, NOT meters. Ballistic drop angles vary dramatically across shell types (1000m is ~3.2 mil on Tiger II 88mm, ~0.6 mil on modern APFSDS, ~11.5 mil on HESH). Using static mil lines as a distance ladder breaks holdover aiming across different vehicles.
+  2. Use War Thunder's native top-level `crosshair_distances` block (`distance:p3 = distance_m, label, 0`). The Dagor engine dynamically computes the exact drop angle for the active tank and selected ammunition in real time, making landmark ticks (4, 8, 12, 16, 20...) 100% accurate on ANY vehicle without hardcoding ballistics.
+  3. Never set `crosshairColor:c = 0, 0, 0, 0` when using `crosshair_distances`, as zero alpha renders the native ballistic drop marks invisible. Omit `crosshairColor` so the marks inherit the player's chosen reticle color from game options. Hide default infinite crosshairs with `drawCentralLineVert:b = no` and `drawCentralLineHorz:b = no`.
+- **Evidence:** Player test drive reporting 100m overshoot at 1100m with static 4-mil mark; comparative analysis of community sights (`uk_l7a1_sight_semi_realistic_lines.blk`, `us_90_sight.blk`) with functional dynamic ballistic ladders.

@@ -34,10 +34,11 @@ def header(root: Block) -> None:
     root.p("drawCentralLineHorz", "b", False)
     root.p("drawSightMask", "b", True)
     root.p("useSmoothEdge", "b", True)
-    root.p("crosshairColor", "c", C.COLOR_DAY)
+    if C.COLOR_DAY is not None:
+        root.p("crosshairColor", "c", C.COLOR_DAY)
     root.p("crosshairLightColor", "c", C.COLOR_ILLUMINATED)
-    root.p("crosshairDistHorSizeMain", "p2", (0.03, 0.02))
-    root.p("crosshairDistHorSizeAdditional", "p2", (0.005, 0.003))
+    root.p("crosshairDistHorSizeMain", "p2", C.CROSSHAIR_DIST_HOR_SIZE_MAIN)
+    root.p("crosshairDistHorSizeAdditional", "p2", C.CROSSHAIR_DIST_HOR_SIZE_ADDITIONAL)
     root.p("distanceCorrectionPos", "p2", C.DISTANCE_CORRECTION_POS)
     root.p("drawDistanceCorrection", "b", True)
     root.p("applyCorrectionToGun", "b", True)
@@ -54,7 +55,6 @@ def drawing_blocks(root: Block, prof: dict):
     lines, texts = Block("drawLines"), Block("drawTexts")
     circles, quads = Block("drawCircles"), Block("drawQuads")
     G.broken_cross(lines)
-    G.vertical_scale(lines, texts, prof["vertical_ticks"], prof["vertical_labels"])
     G.horizontal_scale(lines, texts, prof["scale_labels"])
     G.outer_guides(lines, quads)
     G.centre_dot(circles)
@@ -64,33 +64,21 @@ def drawing_blocks(root: Block, prof: dict):
         root.add(blk)
 
 
-def build_minimal() -> str:
-    prof = C.MINIMAL
-    root = Block("root")
-    match_block(root)
-    header(root)
-    root.add(Block("crosshair_distances"))
-    root.add(Block("crosshair_hor_ranges"))
-    drawing_blocks(root, prof)
-    return serialize_root([
-        f"Adaptive Combat Optics - ACO Minimal v{VERSION}",
-        "Profile: modern vehicles, maximum readability, no clutter.",
-        f"Units: mil, thousandth = {C.THOUSANDTH}. Status: {STATUS}",
-    ], root)
-
-
 def build_field() -> str:
     prof = C.FIELD
     root = Block("root")
     match_block(root)
     header(root)
-    root.add(Block("crosshair_distances"))
+    root.comment("Real ballistic range scale: drop computed dynamically by Dagor engine for loaded shell")
+    dist = root.add(Block("crosshair_distances"))
+    for rng, lbl, z in C.RANGE_DISTANCES:
+        dist.p("distance", "p3", (rng, lbl, z))
     root.add(Block("crosshair_hor_ranges"))
     drawing_blocks(root, prof)
     return serialize_root([
         f"Adaptive Combat Optics - ACO Field v{VERSION}",
-        "Profile: Cold War vehicles. Mil scale, stadia wedge, holdover pips.",
-        "Universal across vehicles: no hardcoded ballistics or class restrictions.",
+        "Profile: Universal for all tanks (WWII to modern MBTs).",
+        "Dynamic ballistic range scale (selected shell), stadia wedge, mil lead marks.",
         f"Units: mil, thousandth = {C.THOUSANDTH}. Status: {STATUS}",
     ], root)
 
@@ -100,10 +88,9 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "sights")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, builder in ((C.MINIMAL["name"], build_minimal), (C.FIELD["name"], build_field)):
-        path = args.out / f"{name}.blk"
-        path.write_text(builder(), encoding="utf-8", newline="\n")
-        print(f"wrote {path}")
+    field_path = args.out / "ACO_Field.blk"
+    field_path.write_text(build_field(), encoding="utf-8", newline="\n")
+    print(f"wrote {field_path}")
     return 0
 
 

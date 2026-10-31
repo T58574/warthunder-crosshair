@@ -13,12 +13,38 @@ crosshairDistHorSizeMain) are marked SCREEN.
 THOUSANDTH = "nato"
 MATCH_EXP_CLASSES = ("exp_tank", "exp_heavy_tank", "exp_tank_destroyer", "exp_SPAA", "exp_light_tank")
 
-COLOR_DAY = (0, 0, 0, 0)              # crosshairColor: 0 alpha hides residual engine crosshair
+COLOR_DAY = None                       # None lets WT use the user's custom sight color setting
 COLOR_ILLUMINATED = (255, 64, 32, 255)  # crosshairLightColor: amber/red reticle illumination
 
 LINE_SIZE_MULT = 1.0
-FONT_SIZE_MULT = 0.8
+FONT_SIZE_MULT = 0.85
 DISTANCE_CORRECTION_POS = (-0.24, -0.12)  # SCREEN: upper-left peripheral area, clear of target
+
+# Engine ballistic range scale tick sizes (SCREEN fractions)
+CROSSHAIR_DIST_HOR_SIZE_MAIN = (0.008, 0.008)
+CROSSHAIR_DIST_HOR_SIZE_ADDITIONAL = (0.004, 0.004)
+
+# Real ballistic range scale (in meters).
+# Drop for each distance is computed dynamically by the Dagor engine for the CURRENT selected shell.
+# (distance_m, label_value, 0)
+# label_value == 0 renders an unlabelled intermediate notch.
+RANGE_DISTANCES = (
+    (200, 0, 0),
+    (400, 4, 0),
+    (600, 0, 0),
+    (800, 8, 0),
+    (1000, 0, 0),
+    (1200, 12, 0),
+    (1400, 0, 0),
+    (1600, 16, 0),
+    (1800, 0, 0),
+    (2000, 20, 0),
+    (2200, 0, 0),
+    (2400, 24, 0),
+    (2600, 0, 0),
+    (2800, 28, 0),
+    (3000, 30, 0),
+)
 
 # ---- Standard Engine Rangefinder & Mask Parameters (Rastmust standard) ---
 RANGEFINDER_COLOR1 = (0, 255, 0, 64)
@@ -59,19 +85,10 @@ DROP_TICK_W_MAJOR = 1.2   # half-width for major landmark ticks (total 2.4 mil)
 DROP_LABEL_DX = 0.8       # label offset to the right of tick end
 DROP_TEXT_SIZE = 0.6
 
-# ---- Profiles --------------------------------------------------------------
-MINIMAL = {
-    "name": "ACO_Minimal",
-    "scale_labels": (20,),
-    "vertical_ticks": (2, 4, 6, 8, 10),
-    "vertical_labels": {4: "4", 8: "8"},
-}
-
+# ---- Profile: ACO Field (Universal) ---------------------------------------
 FIELD = {
     "name": "ACO_Field",
     "scale_labels": (10, 20, 30),
-    "vertical_ticks": (2, 4, 6, 8, 10, 12, 14, 16),
-    "vertical_labels": {4: "4", 8: "8", 10: "10", 16: "16"},
     # Stadiametric wedge: tick height = TARGET_HEIGHT_M / range_km (mil).
     "stadia_target_height_m": 2.5,
     "stadia_ranges_m": (500, 1000, 1500, 2000),
